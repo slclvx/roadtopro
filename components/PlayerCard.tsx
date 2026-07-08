@@ -33,6 +33,10 @@ export default function PlayerCard({ player }: { player: PlayerProfile }) {
         <Fact label="Foot" value={player.preferred_foot} />
         <Fact label="Height" value={player.height} />
       </div>
+
+      <p className="px-5 py-2 text-[10px] text-muted text-center border-t border-line bg-ink/20">
+        OVR tracks training progress in this app — it is not a professional scouting evaluation.
+      </p>
     </div>
   );
 }

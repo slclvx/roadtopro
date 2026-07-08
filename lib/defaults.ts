@@ -13,6 +13,14 @@ export const defaultProfile: PlayerProfile = {
   level: 1,
   xp: 0,
   xp_to_next: 500,
+  date_of_birth: null,
+  weight_lbs: null,
+  secondary_position: null,
+  club: "Individual Training",
+  jersey_number: null,
+  nationality: null,
+  city: "Las Vegas, NV",
+  onboarding_completed: false,
 };
 
 export const defaultAttributes: PlayerAttributes = {

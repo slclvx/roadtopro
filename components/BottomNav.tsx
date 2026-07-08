@@ -4,9 +4,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const tabs = [
-  { href: "/", label: "Dashboard", icon: "🪪" },
-  { href: "/career", label: "Career", icon: "🗺️" },
-  { href: "/training", label: "Training", icon: "🎯" },
+  { href: "/", label: "Home", icon: "🪪" },
+  { href: "/training", label: "Train", icon: "🎯" },
+  { href: "/academy", label: "Academy", icon: "📖" },
+  { href: "/report", label: "Report", icon: "🏅" },
+  { href: "/profile", label: "Profile", icon: "⚙️" },
 ];
 
 export default function BottomNav() {
@@ -17,7 +19,7 @@ export default function BottomNav() {
       <div className="mx-auto max-w-md border-t border-line bg-pitch/95 backdrop-blur">
         <div className="flex">
           {tabs.map((tab) => {
-            const active = pathname === tab.href;
+            const active = tab.href === "/" ? pathname === "/" : pathname.startsWith(tab.href);
             return (
               <Link
                 key={tab.href}

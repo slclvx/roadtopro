@@ -23,8 +23,8 @@ export default function TrainingPage() {
     [filter]
   );
 
-  const handleLog = async (drill: Drill) => {
-    const { leveledUp, nextProfile } = await logTrainingSession(drill);
+  const handleLog = async (drill: Drill, difficulty: string) => {
+    const { leveledUp, nextProfile } = await logTrainingSession(drill, difficulty);
     setBanner(
       leveledUp
         ? `Level up! Sebastian is now Level ${nextProfile.level} — OVR ${nextProfile.overall}`

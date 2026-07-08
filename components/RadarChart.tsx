@@ -3,7 +3,7 @@ type Point = { label: string; icon: string; value: number };
 export default function RadarChart({ points }: { points: Point[] }) {
   const size = 260;
   const center = size / 2;
-  const maxR = size / 2 - 34;
+  const maxR = size / 2 - 50;
   const n = points.length;
 
   const angleFor = (i: number) => (Math.PI * 2 * i) / n - Math.PI / 2;
@@ -28,7 +28,7 @@ export default function RadarChart({ points }: { points: Point[] }) {
   const dataPath = points.map((p, i) => toXY(p.value, i).join(",")).join(" ");
 
   return (
-    <div className="relative flex items-center justify-center">
+    <div className="relative flex items-center justify-center py-6">
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
         {[0.25, 0.5, 0.75, 1].map((f) => (
           <polygon key={f} points={ringPath(f)} fill="none" stroke="#26302B" strokeWidth={1} />
@@ -45,7 +45,7 @@ export default function RadarChart({ points }: { points: Point[] }) {
       </svg>
       {points.map((p, i) => {
         const angle = angleFor(i);
-        const labelR = maxR + 26;
+        const labelR = maxR + 30;
         const x = center + labelR * Math.cos(angle);
         const y = center + labelR * Math.sin(angle);
         return (

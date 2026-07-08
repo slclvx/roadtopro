@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Drill } from "@/lib/types";
 import { attributeLabels } from "@/lib/data/drills";
+import DifficultyPicker, { Difficulty } from "@/components/DifficultyPicker";
 
 const difficultyColor: Record<string, string> = {
   Beginner: "text-turf border-turf/40",
@@ -15,15 +16,17 @@ export default function DrillCard({
   onLog,
 }: {
   drill: Drill;
-  onLog: (drill: Drill) => Promise<void>;
+  onLog: (drill: Drill, difficulty: Difficulty) => Promise<void>;
 }) {
   const [open, setOpen] = useState(false);
   const [logging, setLogging] = useState(false);
   const [logged, setLogged] = useState(false);
+  const [asking, setAsking] = useState(false);
 
-  const handleLog = async () => {
+  const handleSelectDifficulty = async (difficulty: Difficulty) => {
     setLogging(true);
-    await onLog(drill);
+    setAsking(false);
+    await onLog(drill, difficulty);
     setLogging(false);
     setLogged(true);
     setTimeout(() => setLogged(false), 2200);
@@ -91,13 +94,17 @@ export default function DrillCard({
             </div>
           </div>
 
-          <button
-            onClick={handleLog}
-            disabled={logging}
-            className="w-full rounded-lg bg-xolos-red text-paper font-display font-bold text-sm py-2.5 mt-2 disabled:opacity-60 active:scale-[0.99] transition-transform"
-          >
-            {logged ? "Logged ✓" : logging ? "Logging..." : "Log This Session"}
-          </button>
+          {asking ? (
+            <DifficultyPicker onSelect={handleSelectDifficulty} />
+          ) : (
+            <button
+              onClick={() => setAsking(true)}
+              disabled={logging || logged}
+              className="w-full rounded-lg bg-xolos-red text-paper font-display font-bold text-sm py-2.5 mt-2 disabled:opacity-60 active:scale-[0.99] transition-transform"
+            >
+              {logged ? "Logged ✓" : logging ? "Logging..." : "Log This Session"}
+            </button>
+          )}
         </div>
       )}
     </div>
