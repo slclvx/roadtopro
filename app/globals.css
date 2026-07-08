@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  background-color: #0b0f0d;
+  color: #ece7dc;
+}
+
+.bg-grain {
+  background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.035) 1px, transparent 0);
+  background-size: 16px 16px;
+}
+
+.stamp {
+  transform: rotate(-8deg);
+  letter-spacing: 0.2em;
+}
+
+.perforated {
+  background-image: radial-gradient(circle, rgba(11, 15, 13, 1) 2px, transparent 2.5px);
+  background-size: 10px 10px;
+  background-position: center;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+* {
+  scrollbar-width: none;
+}
